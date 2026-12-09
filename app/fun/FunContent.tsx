@@ -1,37 +1,38 @@
-"use client";
-
-import BackButton from "@/components/BackButton/BackButton";
-import PageHero from "@/components/PageHero/PageHero";
+import SiteHeader from "@/components/SiteHeader/SiteHeader";
+import PageHeader from "@/components/PageHeader/PageHeader";
 import Footer from "@/components/Footer/Footer";
-import FunCard from "@/components/BuiltForFun/FunCard";
+import ProjectCard, { ProjectGrid } from "@/components/ui/ProjectCard";
+import { Container, Section } from "@/components/ui/Container";
 import { funProjects } from "@/lib/funProjects";
-import { vendingRows } from "@/lib/vendingItems";
-import cardStyles from "@/components/BuiltForFun/BuiltForFun.module.css";
-import styles from "./page.module.css";
-
-const carton = vendingRows.flat().find((i) => i.id === "fun")!;
 
 export default function FunContent() {
   return (
     <>
-      <BackButton />
+      <SiteHeader />
       <main id="main-content">
-        <PageHero
-          pill="Built for Fun"
+        <PageHeader
           title="Side projects & experiments"
-          sub="Apps I’ve designed and built with React. Each one opens live in a new tab."
-          color={carton.color}
-          ink="#2f2a26"
+          intro="Apps I’ve designed and built with React. Each one opens live in a new tab."
         />
-        <section className={styles.section} aria-label="Projects">
-          <div className={styles.container}>
-            <div className={cardStyles.cards}>
-              {funProjects.map((project, i) => (
-                <FunCard key={project.id} project={project} index={i} />
+        <Section>
+          <Container>
+            <ProjectGrid>
+              {funProjects.map((project) => (
+                <li key={project.id}>
+                  <ProjectCard
+                    href={project.url}
+                    external
+                    image={project.thumbnail}
+                    eyebrow={project.category}
+                    title={project.cardTitle}
+                    teaser={project.teaser}
+                    cta="Try it live"
+                  />
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
+            </ProjectGrid>
+          </Container>
+        </Section>
       </main>
       <Footer />
     </>

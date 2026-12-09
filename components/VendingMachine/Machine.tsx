@@ -69,7 +69,7 @@ export function Machine({ fonts }: { fonts: Fonts }) {
         clearcoatRoughness: 0.18,
       }),
       sage: new THREE.MeshPhysicalMaterial({
-        color: "#6c9362",
+        color: "#0e4749",
         roughness: 0.4,
         clearcoat: 0.6,
         clearcoatRoughness: 0.2,

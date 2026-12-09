@@ -26,12 +26,6 @@ export const PARKS = {
     /** Where the sun is in the photo (equirect u, elevation), so our shadows agree with its shadows */
     sun: { u: 0.6, elevation: 31 * DEG },
   },
-  night: {
-    photo: "/park/pond_bridge_night_4k.jpg",
-    hdr: "/park/pond_bridge_night_1k.hdr",
-    rotation: Math.PI / 2,
-    height: 1.7,
-  },
 } as const;
 
 /** Direction toward a point on an equirect photo after the photo is turned by `rotation` */
@@ -44,9 +38,19 @@ export const SUN_DIRECTION = photoDirection(PARKS.day.sun.u, PARKS.day.sun.eleva
 
 // ─── Backdrops ────────────────────────────────────────────────────────────
 
-function Backdrop({ which }: { which: "day" | "night" }) {
-  const park = PARKS[which];
+/** Night grade for the photo: how far colour is drained, and the moonlit tint (linear RGB) */
+const NIGHT_DESATURATE = 0.5;
+const NIGHT_TINT = new THREE.Color(0.14, 0.17, 0.3);
+
+/**
+ * The garden photo, the same scene day and night: at night it is graded (darkened, cooled and
+ * desaturated) in the shader instead of being swapped for a different photo, so the pavilion,
+ * pond and paving never change — only the light does.
+ */
+function Backdrop() {
+  const park = PARKS.day;
   const loaded = useLoader(THREE.TextureLoader, park.photo);
+  const night = useRef({ value: 0 });
   const sky = useMemo(() => {
     const texture = loaded.clone();
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -56,11 +60,22 @@ function Backdrop({ which }: { which: "day" | "night" }) {
     s.position.y = park.height - 0.01;
     s.rotation.y = park.rotation;
     const m = s.material as THREE.MeshBasicMaterial;
-    m.transparent = true;
     m.fog = false;
-    s.renderOrder = which === "night" ? -2 : -1;
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.uNight = night.current;
+      shader.uniforms.uNightTint = { value: NIGHT_TINT };
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", "#include <common>\nuniform float uNight;\nuniform vec3 uNightTint;")
+        .replace(
+          "#include <map_fragment>",
+          `#include <map_fragment>
+          float nightLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(nightLum), uNight * ${NIGHT_DESATURATE.toFixed(2)});
+          diffuseColor.rgb *= mix(vec3(1.0), uNightTint, uNight);`,
+        );
+    };
     return s;
-  }, [loaded, park, which]);
+  }, [loaded, park]);
   useEffect(
     () => () => {
       sky.geometry.dispose();
@@ -70,18 +85,13 @@ function Backdrop({ which }: { which: "day" | "night" }) {
     },
     [sky],
   );
-  const ref = useRef<GroundedSkybox>(null);
 
   useFrame(() => {
-    const s = ref.current;
-    if (!s) return;
-    const k = daylight.value;
-    // Night sits underneath and is always opaque; day fades over it
-    (s.material as THREE.MeshBasicMaterial).opacity = which === "day" ? k : 1;
-    s.visible = which === "night" ? k < 0.999 : k > 0.001;
+    // Ease toward night with the rest of the lighting (daylight 1 = noon, 0 = night)
+    night.current.value = 1 - daylight.value;
   });
 
-  return <primitive ref={ref} object={sky} />;
+  return <primitive object={sky} />;
 }
 
 // ─── Lighting ─────────────────────────────────────────────────────────────
@@ -92,7 +102,6 @@ function Backdrop({ which }: { which: "day" | "night" }) {
  * falls the same way as the garden's own shadows.
  */
 function Lighting() {
-  const time = useVending((s) => s.time);
   const sun = useRef<THREE.DirectionalLight>(null);
   const moon = useRef<THREE.DirectionalLight>(null);
   const catcher = useRef<THREE.ShadowMaterial>(null);
@@ -113,10 +122,8 @@ function Lighting() {
     const sunUp = THREE.MathUtils.smoothstep(k, 0.25, 0.85);
     if (sun.current) sun.current.intensity = 2.6 * sunUp;
     if (moon.current) moon.current.intensity = 0.12 * (1 - sunUp);
-    // Dip through dusk so the swap of lighting photos at the midpoint isn't noticed
-    const dusk = 1 - Math.sin(Math.PI * k) * 0.55;
-    // Night photo light is very blue; keep it low so the machine's warm-white light leads
-    state.scene.environmentIntensity = (k > 0.5 ? 0.62 : 0.4) * dusk;
+    // Same garden light day and night, dimmed and left to the moon, lamp and machine after dark
+    state.scene.environmentIntensity = THREE.MathUtils.lerp(0.16, 0.62, k);
     if (catcher.current) catcher.current.opacity = 0.18 + 0.32 * sunUp;
 
     const b = scenery.bloom;
@@ -124,7 +131,7 @@ function Lighting() {
     if (b) b.luminanceMaterial.threshold = THREE.MathUtils.lerp(1.15, 1.6, k);
   });
 
-  const park = PARKS[time];
+  const park = PARKS.day;
   return (
     <>
       <Suspense fallback={null}>
@@ -435,18 +442,11 @@ function Planting() {
 }
 
 export function PhotoPark() {
-  const nightUsed = useVending((s) => s.nightUsed);
   return (
     <>
       <Suspense fallback={null}>
-        <Backdrop which="day" />
+        <Backdrop />
       </Suspense>
-      {/* The night photo and lighting only download once someone asks for night */}
-      {nightUsed && (
-        <Suspense fallback={null}>
-          <Backdrop which="night" />
-        </Suspense>
-      )}
       <Lighting />
       <Suspense fallback={null}>
         <Lamp />

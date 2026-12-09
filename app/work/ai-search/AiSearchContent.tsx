@@ -1,495 +1,244 @@
-"use client";
+import CaseStudyLayout from "@/components/CaseStudy/CaseStudyLayout";
+import { Cards, CsSection, Figure, Gallery, H3, Outcomes, Prose, Statement, Stats, Steps } from "@/components/CaseStudy/blocks";
+import Callout from "@/components/ui/Callout";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import BackButton from "@/components/BackButton/BackButton";
-import { MACHINE_HREF } from "@/lib/routes";
-import styles from "./page.module.css";
-import { wakeUpContainer, fadeUp } from "@/lib/animation";
-
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" as const },
-  transition: { duration: 0.6, ease: [0, 0, 0.2, 1] as [number, number, number, number], delay },
+const img = (name: string, alt: string, width: number, height: number, caption?: string) => ({
+  src: `/images/ai-search/${name}`,
+  alt,
+  width,
+  height,
+  caption,
 });
+
+const toc = [
+  { id: "snapshot", label: "Snapshot" },
+  { id: "problem", label: "Problem" },
+  { id: "goals", label: "Goals" },
+  { id: "solution", label: "Solution" },
+  { id: "manual", label: "Manual search" },
+  { id: "ai", label: "AI search" },
+  { id: "outcomes", label: "Outcomes" },
+  { id: "next", label: "Next steps" },
+];
 
 export default function AiSearchContent() {
   return (
-    <>
-      <BackButton />
-      <main id="main-content">
+    <CaseStudyLayout
+      id="ai-search"
+      title="Complex Search Made Easy"
+      summary="A redesign of a classic query builder — enhanced with AI — to make complex data searches accessible to everyone."
+      facts={[
+        { label: "Role", value: "Product Designer" },
+        { label: "Year", value: "2024" },
+        { label: "Team", value: "PMs, developers, QA" },
+        { label: "Platform", value: "Web application" },
+      ]}
+      toc={toc}
+    >
+      <CsSection id="snapshot" label="Snapshot" title="Complex search, simplified.">
+        <Prose>
+          <p>
+            Enterprise query builders assume users understand boolean logic, operators and data relationships. This
+            redesign keeps that power for experts while giving non-technical staff two easier paths: a guided builder,
+            and plain-language search powered by AI.
+          </p>
+        </Prose>
+      </CsSection>
 
-        {/* ── 01 Hero ───────────────────────────────────────────────────────── */}
-        <section className={styles.hero}>
-          <motion.div variants={wakeUpContainer} initial="hidden" animate="visible">
-            <div className={styles.heroTitleBar}>
-              <div className={styles.heroTitleBarInner}>
-                <motion.span className={styles.heroPill} variants={fadeUp}>
-                  AI · Enterprise SaaS
-                </motion.span>
-                <motion.h1 className={styles.heroTitle} variants={fadeUp}>
-                  Complex Search Made Easy
-                </motion.h1>
-              </div>
-            </div>
-            <div className={styles.heroContent}>
-              <motion.div className={styles.heroSubGroup} variants={fadeUp}>
-                <p className={styles.heroSub}>
-                  A redesign of a classic query builder — enhanced with AI — to
-                  make complex data searches accessible to everyone.
-                </p>
-                <p className={styles.heroMeta}>case study completed in 2024</p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </section>
+      <CsSection id="problem" label="Problem" title="Consumer vs. enterprise search.">
+        <Statement>
+          “Non-technical users need a simplified way to perform complex searches, to ensure the most accurate results.”
+        </Statement>
+        <Prose>
+          <p>Searching and filtering is second nature in consumer apps.</p>
+        </Prose>
+        <Gallery
+          items={[
+            img("ikea.png", "IKEA product filter panel", 874, 454, "IKEA"),
+            img("carvana.png", "Carvana vehicle filter panel", 1024, 778, "Carvana"),
+          ]}
+        />
+        <Prose>
+          <p>
+            But enterprise query builders require an understanding of boolean logic, operators and data relationships.
+            For non-technical staff, that’s a wall.
+          </p>
+        </Prose>
+        <Gallery
+          items={[
+            img("devops.png", "Azure DevOps query builder with And/Or, field, operator and value columns", 992, 389, "Azure DevOps"),
+            img("github.png", "GitHub-style query builder with nested rule groups", 974, 389, "GitHub"),
+          ]}
+        />
+        <Stats
+          items={[
+            { value: "29%", label: "of users found traditional query builders challenging without training", source: "Datapine" },
+            { value: "25%", label: "of businesses needed extra training for complex data tools", source: "Modern BI" },
+            { value: "42%", label: "of analysts believe organizations underutilize data due to tool complexity", source: "Prisma" },
+          ]}
+        />
+      </CsSection>
 
-        {/* ── 02 Overview + Stats ───────────────────────────────────────────── */}
-        <section className={styles.section}>
-          <motion.div className={styles.container} {...inView()}>
+      <CsSection id="goals" label="Goals" title="What success looks like">
+        <Cards
+          items={[
+            {
+              title: "Intuitive design",
+              body: "Simplify query-building through more intuitive visual interfaces — accessible to both technical and non-technical users via AI integration.",
+            },
+            {
+              title: "Efficient tool",
+              body: "Enhance productivity through faster, more accurate data queries. Reduce the learning curve with in-context guidance and help content.",
+            },
+          ]}
+        />
+      </CsSection>
 
-            <div className={styles.problemBlock}>
-              <p className={styles.label}>The Problem</p>
-              <div className={styles.pullQuote}>
-                <div className={styles.quoteBar} />
-                <p className={styles.quoteText}>
-                  "Non-technical users need a simplified way to perform complex
-                  searches, to ensure the most accurate results."
-                </p>
-              </div>
-            </div>
+      <CsSection id="solution" label="Solution" title="Flexible approach">
+        <Prose>
+          <p>
+            Instead of forcing all users through the same complex query interface, the redesign opens with a clear
+            choice: build the search yourself, or describe it in plain language and let AI handle the logic.
+          </p>
+        </Prose>
+        <Figure size="text" {...img("frame-87.jpg", "Advanced Search modal offering Search Manually or Search with AI", 883, 843)} />
+        <Callout title="Why two paths">
+          <p>
+            Power users want precise control; non-technical staff just want results. Splitting the entry point serves
+            both without compromising either experience.
+          </p>
+        </Callout>
+        <H3>The sample database</H3>
+        <Prose>
+          <p>To show what the feature can do, the walkthrough below uses a simple animal shelter database.</p>
+        </Prose>
+        <Figure {...img("img-4.png", "Pets database: a table with columns for name, species, breed, sex and status", 1734, 682)} />
+      </CsSection>
 
-            <h2 className={styles.sectionHeading}>Search <em>habits.</em></h2>
-
-            <div className={styles.narrative}>
-
-              <div className={styles.narrativeBlock}>
-                <div className={styles.narrativeAnnotation}>
-                  <p className={styles.narrativeP}>
-                    Searching and filtering is second nature in consumer apps.
-                  </p>
-                </div>
-                <div className={styles.benchmarkRow}>
-                  <figure className={styles.benchFigure}>
-                    <div className={`${styles.benchImgWrap} ${styles.benchConsumer}`}>
-                      <Image
-                        src="/images/ai-search/ikea.png"
-                        alt="Ikea filter panel"
-                        fill
-                        className={styles.benchImgCover}
-                      />
-                    </div>
-                    <figcaption className={styles.caption}>Ikea</figcaption>
-                  </figure>
-                  <figure className={styles.benchFigure}>
-                    <div className={`${styles.benchImgWrap} ${styles.benchConsumer}`}>
-                      <Image
-                        src="/images/ai-search/carvana.png"
-                        alt="Carvana filter panel"
-                        fill
-                        className={styles.benchImgCover}
-                      />
-                    </div>
-                    <figcaption className={styles.caption}>Carvana</figcaption>
-                  </figure>
-                </div>
-              </div>
-
-              <div className={styles.narrativeBlock}>
-                <p className={styles.narrativeP}>
-                  But enterprise query builders require understanding of boolean
-                  logic, operators, and data relationships. For non-technical
-                  staff, that&apos;s a wall.
-                </p>
-                <div className={styles.benchmarkRow}>
-                  <figure className={styles.benchFigure}>
-                    <div className={`${styles.benchImgWrap} ${styles.benchEnt}`}>
-                      <Image
-                        src="/images/ai-search/devops.png"
-                        alt="Azure DevOps query interface"
-                        fill
-                        className={styles.benchImg}
-                      />
-                    </div>
-                    <figcaption className={styles.caption}>DevOps</figcaption>
-                  </figure>
-                  <figure className={styles.benchFigure}>
-                    <div className={`${styles.benchImgWrap} ${styles.benchEnt}`}>
-                      <Image
-                        src="/images/ai-search/github.png"
-                        alt="GitHub search interface"
-                        fill
-                        className={styles.benchImg}
-                      />
-                    </div>
-                    <figcaption className={styles.caption}>GitHub</figcaption>
-                  </figure>
-                </div>
-              </div>
-
-              <div className={styles.stats}>
-                <div className={styles.statCard}>
-                  <span className={styles.statNum}>29%</span>
-                  <p className={styles.statLabel}>
-                    of users found traditional query builders challenging without
-                    training
-                  </p>
-                  <span className={styles.statSource}>Datapine</span>
-                </div>
-                <div className={styles.statCard}>
-                  <span className={styles.statNum}>25%</span>
-                  <p className={styles.statLabel}>
-                    of businesses needed extra training for complex data tools
-                  </p>
-                  <span className={styles.statSource}>Modern BI</span>
-                </div>
-                <div className={styles.statCard}>
-                  <span className={styles.statNum}>42%</span>
-                  <p className={styles.statLabel}>
-                    of analysts believe organizations underutilize data due to
-                    tool complexity
-                  </p>
-                  <span className={styles.statSource}>Prisma</span>
-                </div>
-              </div>
-
-            </div>
-
-          </motion.div>
-        </section>
-
-        {/* ── 03 Goals ─────────────────────────────────────────────────────── */}
-        <section className={styles.goalsSection}>
-          <motion.div className={styles.container} {...inView()}>
-            <p className={`${styles.label} ${styles.labelLight}`}>Goals</p>
-            <div className={styles.goalGrid}>
-              <div className={styles.goalCard}>
-                <h2 className={styles.goalHeading}>Intuitive design</h2>
-                <p className={styles.goalBody}>
-                  Simplify query-building through more intuitive visual
-                  interfaces — accessible to both technical and non-technical
-                  users via AI integration.
-                </p>
-              </div>
-              <div className={styles.goalCard}>
-                <h2 className={styles.goalHeading}>Efficient tool</h2>
-                <p className={styles.goalBody}>
-                  Enhance productivity through faster, more accurate data
-                  queries. Reduce the learning curve via in-context guidance
-                  and help content.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ── 04 Entry Point ───────────────────────────────────────────────── */}
-        <section className={styles.section}>
-          <motion.div className={styles.container} {...inView()}>
-            <p className={styles.label}>The Solution</p>
-            <h2 className={styles.sectionHeading}>
-              Two paths in, <em>one outcome.</em>
-            </h2>
-
-            <div className={styles.featureRow}>
-              <div className={styles.featureScreen}>
-                <Image
-                  src="/images/ai-search/frame-87.jpg"
-                  alt="Advanced Search modal — Search Manually or Search with AI"
-                  fill
-                  className={styles.featureImg}
-                />
-              </div>
-              <div className={styles.featureAnnotation}>
+      <CsSection id="manual" label="Manual search" title="Guided filters">
+        <Steps
+          layout="split"
+          items={[
+            {
+              title: "Start with everything",
+              body: (
                 <p>
-                  Instead of forcing all users through the same complex query
-                  interface, the redesign opens with a clear choice: build the
-                  search yourself, or describe it in plain language and let AI
-                  handle the logic.
+                  The panel opens showing the full record count — 100 total. Placeholder text suggests what to filter by
+                  before a single selection is made. No blank-slate anxiety.
                 </p>
+              ),
+              media: img("frame-144.png", "Empty search state showing 100 total records and placeholder text", 913, 1110),
+                          },
+            {
+              title: "Live result feedback",
+              body: (
                 <p>
-                  This split accommodates power users who want precise control
-                  and non-technical staff who just want results — without
-                  compromising either experience.
+                  Each filter narrows the count in real time — 41 results for “Species: Cat”. Users always know how broad
+                  or narrow their search is before running it, and can course-correct at any point.
                 </p>
-              </div>
-            </div>
-
-            <div className={styles.dbRow}>
-              <div className={styles.dbAnnotation}>
-                <p className={styles.label}>The Data Layer</p>
-                <h3 className={styles.featureHeading}>
-                  A real database,
-                  <br />not a search bar
-                </h3>
+              ),
+              media: img("results.png", "One filter applied, Species is Cat, showing 41 results", 913, 338),
+                          },
+            {
+              title: "Groups and boolean logic",
+              body: (
                 <p>
-                  To showcase capabilities of this initiative, let&apos;s look at
-                  this feature within a simple animal shelter database.
+                  For conditions like “Cat — if female, must be neutered”, filters can be grouped. AND/OR connectors are
+                  visual and togglable, making logical relationships explicit without SQL knowledge.
                 </p>
-              </div>
-              <div className={styles.dbScreen}>
-                <Image
-                  src="/images/ai-search/img-4.png"
-                  alt="Pets Database — structured table with multiple columns"
-                  width={1734}
-                  height={280}
-                  className={styles.wideImg}
-                />
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ── 05 Manual Search ─────────────────────────────────────────────── */}
-        <section className={`${styles.section} ${styles.sectionDivider}`}>
-          <motion.div className={styles.container} {...inView()}>
-            <p className={styles.label}>Manual Search</p>
-            <h2 className={styles.sectionHeading}>
-              Guided logic, <em>step by step.</em>
-            </h2>
-
-            <div className={styles.walkthroughStack}>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>01</span>
-                  <h3 className={styles.featureHeading}>Start with everything</h3>
-                  <p>
-                    The panel opens showing the full record count — 100 total.
-                    Placeholder text guides users on what criteria to filter by,
-                    before a single selection is made. No blank-slate anxiety.
-                  </p>
-                </div>
-                <div className={styles.walkScreen}>
-                  <Image
-                    src="/images/ai-search/frame-144.png"
-                    alt="Empty search state — 100 total records, placeholder text"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>02</span>
-                  <h3 className={styles.featureHeading}>Live result feedback</h3>
-                  <p>
-                    Each filter narrows the count in real time — 41 results for
-                    "Species: Cat". Users always know how broad or narrow their
-                    search is before running it, and can course-correct at any
-                    point.
-                  </p>
-                </div>
-                <div className={`${styles.walkScreen} ${styles.walkScreenShort}`}>
-                  <Image
-                    src="/images/ai-search/results.png"
-                    alt="One filter applied — Species: Cat, 41 results"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>03</span>
-                  <h3 className={styles.featureHeading}>Groups and boolean logic</h3>
-                  <p>
-                    For conditions like "Cat — if female must be neutered" —
-                    filters can be grouped. AND/OR connectors are visual and
-                    togglable, making logical relationships explicit without
-                    SQL knowledge.
-                  </p>
-                </div>
-                <div className={`${styles.walkScreen} ${styles.walkScreenTall}`}>
-                  <Image
-                    src="/images/ai-search/frame-157.png"
-                    alt="Complex grouped query — AND/OR logic, 21 results"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ── 06 Help callout ──────────────────────────────────────────────── */}
-        <section className={styles.helpSection}>
-          <motion.div className={styles.container} {...inView()}>
-            <div className={styles.helpRow}>
-              <div className={styles.helpAnnotation}>
-                <p className={styles.label}>Supporting Feature</p>
-                <h3 className={styles.featureHeading}>
-                  Help when
-                  <br />you need it
-                </h3>
+              ),
+              media: img("frame-157.png", "Grouped query using AND and OR logic, showing 21 results", 913, 1110),
+                          },
+            {
+              title: "Help when you need it",
+              body: (
                 <p>
-                  A persistent help icon opens contextual guidance — explaining
-                  Is/Is Not logic and AND/OR combinations in plain language.
-                  Designed for users learning while using, not after reading a
-                  manual.
+                  A persistent help icon opens contextual guidance that explains Is/Is Not and AND/OR in plain language —
+                  for users who learn while doing, not by reading a manual.
                 </p>
-              </div>
-              <div className={styles.helpScreen}>
-                <Image
-                  src="/images/ai-search/help.png"
-                  alt="Help panel explaining Is/Is Not and AND/OR logic"
-                  width={756}
-                  height={382}
-                  className={styles.featureImg}
-                  style={{ width: "100%", height: "auto" }}
-                />
-              </div>
-            </div>
-          </motion.div>
-        </section>
+              ),
+              media: img("help.png", "Help panel explaining Is, Is Not, AND and OR", 913, 312),
+                          },
+          ]}
+        />
+      </CsSection>
 
-        {/* ── 07 AI Search ─────────────────────────────────────────────────── */}
-        <section className={styles.section}>
-          <motion.div className={styles.container} {...inView()}>
-            <p className={styles.label}>AI Search</p>
-            <h2 className={styles.sectionHeading}>
-              Just say what <em>you&apos;re looking for.</em>
-            </h2>
-            <p className={styles.sectionIntro}>
-              For users who don&apos;t want to think in fields and operators —
-              AI search accepts natural language. Describe the record you need,
-              and the system builds the query.
-            </p>
-
-            <div className={styles.walkthroughStack}>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>01</span>
-                  <h3 className={styles.featureHeading}>Natural language input</h3>
-                  <p>
-                    Users describe what they&apos;re searching for in plain text.
-                    Recent searches appear as clickable chips — so repeat
-                    lookups are one tap, not a re-typed sentence.
-                  </p>
-                </div>
-                <div className={`${styles.walkScreen} ${styles.walkScreenMid}`}>
-                  <Image
-                    src="/images/ai-search/recent-searches.png"
-                    alt="AI search input with recent search history chips"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>02</span>
-                  <h3 className={styles.featureHeading}>Real-time visibility</h3>
-                  <p>
-                    As AI processes the prompt, the query builds visibly in the
-                    familiar filter UI. There&apos;s no black-box moment — users
-                    follow along as each filter is constructed. Trust is built
-                    through transparency.
-                  </p>
-                </div>
-                <div className={styles.walkScreen}>
-                  <Image
-                    src="/images/ai-search/visibility.png"
-                    alt="AI building the query in real time"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.walkStep}>
-                <div className={styles.walkAnnotation}>
-                  <span className={styles.stepNum}>03</span>
-                  <h3 className={styles.featureHeading}>Edit after generation</h3>
-                  <p>
-                    Once AI has built the query, users can modify it directly —
-                    adjust values, add filters, change operators. AI is the
-                    starting point, not a locked output. Users stay in control.
-                  </p>
-                </div>
-                <div className={styles.walkScreen}>
-                  <Image
-                    src="/images/ai-search/editing.png"
-                    alt="Post-generation query editing"
-                    fill
-                    className={styles.walkImg}
-                  />
-                </div>
-              </div>
-
-            </div>
-
-            <div className={styles.demoBlock}>
-              <p className={styles.label}>Quick Demo</p>
-              <div className={styles.demoCard}>
-                <img
-                  src="/images/ai-search/ai-demo.gif"
-                  alt="AI search end-to-end animated demo"
-                  className={styles.demoGif}
-                />
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ── 08 Next Steps ────────────────────────────────────────────────── */}
-        <section className={`${styles.nextSection} ${styles.sectionDivider}`}>
-          <motion.div className={styles.container} {...inView()}>
-            <p className={styles.label}>Next Steps</p>
-            <h2 className={styles.nextHeading}>What&apos;s Next</h2>
-            <div className={styles.nextGrid}>
-              <div className={styles.nextCard}>
-                <h3 className={styles.nextCardHeading}>Operators flexibility</h3>
+      <CsSection id="ai" label="AI search" title="Search in plain language">
+        <Prose>
+          <p>
+            For users who don’t want to think in fields and operators, AI search accepts natural language. Describe the
+            records you need, and the system builds the query.
+          </p>
+        </Prose>
+        <Steps
+          layout="split"
+          items={[
+            {
+              title: "Natural language input",
+              body: (
                 <p>
-                  Expand operators to allow multiple value inclusion per filter
-                  row — reducing the number of filters needed for common
-                  searches.
+                  Users describe what they’re searching for in plain text. Recent searches appear as clickable chips, so
+                  repeat lookups are one click, not a re-typed sentence.
                 </p>
-              </div>
-              <div className={styles.nextCard}>
-                <h3 className={styles.nextCardHeading}>Empty field search</h3>
+              ),
+              media: img("recent-searches.png", "AI search input with recent searches shown as chips", 913, 514),
+                          },
+            {
+              title: "Real-time visibility.",
+              body: (
                 <p>
-                  Introduce the ability to search for null fields — enabling
-                  users to surface records with missing data, a common
-                  data-quality need.
+                  As AI processes the prompt, the query builds visibly in the familiar filter UI. There’s no black-box
+                  moment — users follow along as each filter is constructed. Trust is built through transparency.
                 </p>
-              </div>
-              <div className={styles.nextCard}>
-                <h3 className={styles.nextCardHeading}>User testing</h3>
+              ),
+              media: img("visibility.png", "AI building the query filter by filter in real time", 913, 651),
+                          },
+            {
+              title: "Edit after generation",
+              body: (
                 <p>
-                  Continue iterative usability testing to validate the AI flow
-                  and surface edge cases in query interpretation before wider
-                  rollout.
+                  Once AI has built the query, users can change it directly — adjust values, add filters, change
+                  operators. AI is the starting point, not a locked output.
                 </p>
-              </div>
-            </div>
-          </motion.div>
-        </section>
+              ),
+              media: img("editing.png", "Editing the AI-generated query", 913, 612),
+                          },
+          ]}
+        />
+        <H3>Quick demo</H3>
+        <Figure size="text" {...img("ai-demo.gif", "Animated demo: typing a request and watching the AI build and run the query", 1000, 747)} />
+      </CsSection>
 
-        {/* ── Case nav ─────────────────────────────────────────────────────── */}
-        <nav className={styles.caseNav} aria-label="Case study navigation">
-          <div className={styles.container}>
-            <div className={styles.caseNavInner}>
-              <Link href={MACHINE_HREF} className={styles.caseNavBack}>
-                ← Back to the machine
-              </Link>
-              <Link href="/work/safeeats" className={styles.caseNavNext}>
-                <span className={styles.caseNavDir}>Next case study</span>
-                <span className={styles.caseNavTitle}>Awareness Where It Matters Most →</span>
-              </Link>
-            </div>
-          </div>
-        </nav>
+      <CsSection id="outcomes" label="Outcomes" title="Key outcomes">
+        {/* DRAFT outcomes drawn from the study — replace with measured results when available */}
+        <Outcomes
+          items={[
+            "One search, two entry points: manual for power users, plain language for non-technical staff.",
+            "Live result counts let users check a query’s scope before running it — no more guessing.",
+            "Boolean logic made visual: AND/OR groups replace SQL knowledge.",
+            "AI-built queries stay transparent and editable, so users keep control of the final result.",
+          ]}
+        />
+      </CsSection>
 
-      </main>
-    </>
+      <CsSection id="next" label="Next steps">
+        <Cards
+          items={[
+            {
+              title: "Operator flexibility",
+              body: "Allow multiple values per filter row — reducing the number of filters needed for common searches.",
+            },
+            {
+              title: "Empty field search",
+              body: "Search for empty fields, so users can find records with missing data — a common data-quality need.",
+            },
+            {
+              title: "User testing",
+              body: "Continue usability testing to validate the AI flow and surface edge cases in query interpretation before wider rollout.",
+            },
+          ]}
+        />
+      </CsSection>
+    </CaseStudyLayout>
   );
 }

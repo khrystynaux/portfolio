@@ -574,3 +574,4 @@ function SoundIcon({ on }: { on: boolean }) {
     </svg>
   );
 }
+

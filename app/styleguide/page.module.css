@@ -1,0 +1,97 @@
+.eyebrow,
+.meta {
+  font-size: var(--type-caption);
+  line-height: var(--leading-caption);
+  color: var(--color-text-secondary);
+}
+.eyebrow {
+  margin-bottom: var(--space-2);
+}
+.lead {
+  margin-top: var(--space-4);
+  max-width: var(--content-width);
+  font-size: var(--type-body-lg);
+}
+.h2 {
+  font-size: var(--type-h2);
+  margin-bottom: var(--space-6);
+}
+.h3 {
+  font-size: var(--type-h3);
+  margin: var(--space-10) 0 var(--space-4);
+}
+
+.swatches {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--type-caption);
+}
+.chip {
+  height: 72px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.pairs {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+.pair {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.pass::before {
+  content: "✓ ";
+}
+.fail::before {
+  content: "✕ ";
+}
+.fail {
+  text-decoration: underline wavy;
+}
+
+.typeList {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.typeRow {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.t-h1 { font-size: var(--type-h1); line-height: var(--leading-h1); font-weight: var(--weight-semibold); }
+.t-h2 { font-size: var(--type-h2); line-height: var(--leading-h2); font-weight: var(--weight-semibold); }
+.t-h3 { font-size: var(--type-h3); line-height: var(--leading-h3); font-weight: var(--weight-semibold); }
+.t-body-lg { font-size: var(--type-body-lg); line-height: var(--leading-body); max-width: var(--content-width); }
+.t-body { font-size: var(--type-body); line-height: var(--leading-body); max-width: var(--content-width); }
+.t-caption { font-size: var(--type-caption); line-height: var(--leading-caption); color: var(--color-text-secondary); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.placeholder {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+}

@@ -1,5 +1,6 @@
-import { SiFigma, SiMaze, SiAnthropic, SiGithub } from "react-icons/si";
+import { SiFigma, SiMaze, SiAnthropic, SiGithub, SiReact } from "react-icons/si";
 import { VscAzureDevops } from "react-icons/vsc";
+import { TbBrandAdobeXd } from "react-icons/tb";
 import type { IconType } from "react-icons";
 import type { JSX } from "react";
 
@@ -19,28 +20,39 @@ function SharePointIcon({ size = 20 }: { size?: number | string }): JSX.Element 
   );
 }
 
-export type ToolCategory = "Design" | "Research" | "Development" | "Collaboration";
+export type ToolCategory = "Design" | "AI & prototyping" | "Development" | "Research" | "Systems" | "Collaboration";
 
 export interface Tool {
   id: string;
   name: string;
   category: ToolCategory;
-  Icon: IconType | (({ size }: { size?: number | string }) => JSX.Element);
-  iconStyle?: "stroke" | "fill";
+  /** Tools get their logo; skills (no Icon) show as plain tags */
+  Icon?: IconType | (({ size }: { size?: number | string }) => JSX.Element);
 }
 
 export const tools: Tool[] = [
   // Design
-  { id: "figma",       name: "Figma",        category: "Design",         Icon: SiFigma,           iconStyle: "fill"   },
-  { id: "claude-ai",   name: "Claude Design", category: "Design",         Icon: SiAnthropic,       iconStyle: "fill"   },
+  { id: "figma", name: "Figma (incl. Figma Make)", category: "Design", Icon: SiFigma },
+  { id: "claude-design", name: "Claude Design", category: "Design", Icon: SiAnthropic },
+  { id: "adobe-xd", name: "Adobe XD", category: "Design", Icon: TbBrandAdobeXd },
+  // AI & prototyping
+  { id: "claude-code", name: "Claude Code", category: "AI & prototyping", Icon: SiAnthropic },
+  { id: "ai-prototyping", name: "AI-assisted prototyping", category: "AI & prototyping" },
+  // Development
+  { id: "react", name: "React", category: "Development", Icon: SiReact },
+  { id: "github", name: "GitHub", category: "Development", Icon: SiGithub },
   // Research
-  { id: "maze",        name: "Maze",          category: "Research",       Icon: SiMaze,            iconStyle: "fill"   },
-  // Development & AI
-  { id: "claude",      name: "Claude Code",  category: "Development",    Icon: SiAnthropic,       iconStyle: "fill"   },
-  { id: "github",      name: "GitHub",       category: "Development",    Icon: SiGithub,          iconStyle: "fill"   },
+  { id: "maze", name: "Maze", category: "Research", Icon: SiMaze },
+  { id: "interviews", name: "User interviews", category: "Research" },
+  { id: "usability", name: "Usability testing", category: "Research" },
+  { id: "surveys", name: "Surveys", category: "Research" },
+  { id: "workshops", name: "Workshops", category: "Research" },
+  // Systems
+  { id: "design-systems", name: "Design systems", category: "Systems" },
+  { id: "accessibility", name: "Accessibility (WCAG)", category: "Systems" },
   // Collaboration
-  { id: "azuredevops", name: "Azure DevOps", category: "Collaboration",  Icon: VscAzureDevops,    iconStyle: "fill"   },
-  { id: "sharepoint",  name: "SharePoint",   category: "Collaboration",  Icon: SharePointIcon,    iconStyle: "fill"   },
+  { id: "azuredevops", name: "Azure DevOps", category: "Collaboration", Icon: VscAzureDevops },
+  { id: "sharepoint", name: "SharePoint", category: "Collaboration", Icon: SharePointIcon },
 ];
 
-export const categories: ToolCategory[] = ["Design", "Research", "Development", "Collaboration"];
+export const categories: ToolCategory[] = ["Design", "AI & prototyping", "Development", "Research", "Systems", "Collaboration"];

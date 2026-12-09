@@ -1,0 +1,117 @@
+.hero {
+  padding-block: var(--space-20) var(--space-16);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.eyebrow {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+.headline {
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 3.75rem);
+  line-height: 1.1;
+  max-width: 18ch;
+}
+.sub {
+  margin-top: var(--space-6);
+  max-width: var(--content-width);
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.anchor {
+  scroll-margin-top: var(--nav-height);
+}
+.h2 {
+  font-size: var(--type-h2);
+  line-height: var(--leading-h2);
+  margin-bottom: var(--space-6);
+}
+
+.pillars {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.pillars li {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-accent);
+}
+.pillarTitle {
+  font-size: var(--type-h3);
+  line-height: var(--leading-h3);
+  margin-bottom: var(--space-2);
+}
+.pillarBody {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.pillarLink {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: var(--type-body);
+}
+
+.refs {
+  max-width: 760px;
+}
+.quote {
+  margin: 0 0 var(--space-4);
+}
+.quote blockquote {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-body);
+}
+.quote figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--type-caption);
+  color: var(--color-text-secondary);
+}
+.quoteName {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+.aboutText {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-body);
+  margin-bottom: var(--space-4);
+}
+
+.playBand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+}
+.playBand .h2 {
+  margin-bottom: var(--space-2);
+}
+.playBand .aboutText {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

@@ -15,18 +15,18 @@ export function readFonts(): Fonts {
   const style = getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
   return {
-    display: read("--font-arvo", "Georgia, serif"),
-    heading: read("--font-nunito", "system-ui, sans-serif"),
-    body: read("--font-libre-franklin", "system-ui, sans-serif"),
+    // The site uses one family everywhere; the three roles stay so labels can diverge later
+    display: read("--font-family-sans", "system-ui, sans-serif"),
+    heading: read("--font-family-sans", "system-ui, sans-serif"),
+    body: read("--font-family-sans", "system-ui, sans-serif"),
     jp: JP,
   };
 }
 
 export async function loadFonts(fonts: Fonts) {
   await Promise.all([
-    document.fonts.load(`700 64px ${fonts.display}`),
-    document.fonts.load(`800 64px ${fonts.heading}`),
     document.fonts.load(`600 64px ${fonts.body}`),
+    document.fonts.load(`400 64px ${fonts.body}`),
   ]).catch(() => undefined);
 }
 
@@ -83,7 +83,7 @@ function luminance(hex: string) {
 }
 
 export function inkFor(hex: string) {
-  return luminance(hex) > 0.45 ? "#2f2a26" : "#f6f5e3";
+  return luminance(hex) > 0.45 ? "#2c2c2c" : "#fffffe";
 }
 
 function shade(hex: string, amount: number) {
@@ -149,13 +149,13 @@ export function drawLabel(item: VendingItem, fonts: Fonts) {
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
 
-      // Title in the site's display face (Arvo), tracked tight like the case study titles,
+      // Title in the site typeface, tracked tight like the case study titles,
       // as large as fits in three lines
       const maxWidth = w - 64;
       let size = 132;
       let lines: string[] = [];
       for (; size > 48; size -= 4) {
-        ctx.font = `700 ${size}px ${fonts.display}`;
+        ctx.font = `600 ${size}px ${fonts.display}`;
         ctx.letterSpacing = `${-0.03 * size}px`;
         lines = wrap(ctx, item.title, maxWidth);
         if (lines.length <= 3 && lines.every((l) => ctx.measureText(l).width <= maxWidth)) break;
@@ -164,9 +164,9 @@ export function drawLabel(item: VendingItem, fonts: Fonts) {
       const blockTop = 330 - ((lines.length - 1) * lineHeight) / 2;
       lines.forEach((line, i) => ctx.fillText(line, w / 2, blockTop + i * lineHeight));
 
-      // Brief description in the site's body face (Libre Franklin), large enough to read
+      // Brief description in the site typeface, large enough to read
       ctx.letterSpacing = "0px";
-      ctx.font = `700 50px ${fonts.body}`;
+      ctx.font = `600 50px ${fonts.body}`;
       const brief = wrap(ctx, item.tagline, maxWidth);
       const briefTop = blockTop + (lines.length - 1) * lineHeight + 92;
       brief.forEach((line, i) => ctx.fillText(line, w / 2, briefTop + i * 60));
@@ -176,7 +176,7 @@ export function drawLabel(item: VendingItem, fonts: Fonts) {
       ctx.beginPath();
       ctx.arc(w / 2, 740, 56, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.font = `700 46px ${fonts.display}`;
+      ctx.font = `600 46px ${fonts.display}`;
       ctx.textBaseline = "middle";
       ctx.fillText("KA", w / 2, 744);
       // No paper grain here: it softened the small type
@@ -202,17 +202,17 @@ export function drawPriceTag(item: VendingItem, fonts: Fonts) {
       roundRect(ctx, 14, 18, 150, 76, 14);
       ctx.fill();
       ctx.fillStyle = "#ffffff";
-      ctx.font = `800 36px ${fonts.heading}`;
+      ctx.font = `600 36px ${fonts.heading}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       spaced(ctx, "COLD", 89, 58, 4);
 
       // Item name where the price would be
-      ctx.fillStyle = "#2f2a26";
+      ctx.fillStyle = "#2c2c2c";
       ctx.textAlign = "right";
       let size = 44;
       do {
-        ctx.font = `800 ${size}px ${fonts.heading}`;
+        ctx.font = `600 ${size}px ${fonts.heading}`;
         size -= 2;
       } while (ctx.measureText(item.short).width > w - 200 && size > 24);
       ctx.fillText(item.short, w - 22, 60);
@@ -235,7 +235,7 @@ export function drawButtonFace(fonts: Fonts) {
     ctx.fillStyle = "#5e574c";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `800 58px ${fonts.body}`;
+    ctx.font = `600 58px ${fonts.body}`;
     spaced(ctx, "PUSH", w / 2, h / 2 + 3, 6);
   });
 }
@@ -254,10 +254,10 @@ export function drawBuyButton(fonts: Fonts) {
       g.addColorStop(1, "#efe4cc");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#2f2a26";
+      ctx.fillStyle = "#2c2c2c";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `800 96px ${fonts.heading}`;
+      ctx.font = `600 96px ${fonts.heading}`;
       spaced(ctx, "BUY", w / 2, h / 2 + 4, 14);
     },
     2,
@@ -277,31 +277,31 @@ export function drawHeaderSign(fonts: Fonts) {
     ctx.fillRect(0, 0, w, h);
 
     // Seal
-    ctx.fillStyle = "#6c9362";
+    ctx.fillStyle = "#0e4749";
     ctx.beginPath();
     ctx.arc(190, h / 2, 112, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#f6f5e3";
-    ctx.font = `700 96px ${fonts.display}`;
+    ctx.fillStyle = "#fffffe";
+    ctx.font = `600 96px ${fonts.display}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("KA", 190, h / 2 + 6);
 
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#4c4641";
-    ctx.font = `700 104px ${fonts.display}`;
+    ctx.fillStyle = "#2c2c2c";
+    ctx.font = `600 104px ${fonts.display}`;
     ctx.fillText("Khrystyna Arnoldy", 360, 168);
-    ctx.fillStyle = "#6b6059";
-    ctx.font = `700 44px ${fonts.body}`;
-    spaced(ctx, "UX · PRODUCT DESIGN · FRESHLY MADE", 364, 248, 7);
+    ctx.fillStyle = "#565656";
+    ctx.font = `600 44px ${fonts.body}`;
+    spaced(ctx, "SENIOR PRODUCT DESIGNER", 364, 248, 7);
 
-    ctx.fillStyle = "#4f6b47";
+    ctx.fillStyle = "#0e4749";
     ctx.textAlign = "right";
-    ctx.font = `800 58px ${fonts.jp}`;
+    ctx.font = `600 58px ${fonts.jp}`;
     ctx.fillText("おいしいデザイン", w - 90, 150);
-    ctx.font = `700 34px ${fonts.jp}`;
-    ctx.fillStyle = "#6b6059";
+    ctx.font = `600 34px ${fonts.jp}`;
+    ctx.fillStyle = "#565656";
     ctx.fillText("いつでも、つめたい。", w - 92, 238);
   }, 2);
 }
@@ -319,7 +319,7 @@ export function drawDisplay(text: string) {
     // Shrink longer readouts (item name + price) to fit the panel
     let size = 76;
     do {
-      ctx.font = `700 ${size}px "SFMono-Regular", Menlo, monospace`;
+      ctx.font = `600 ${size}px "SFMono-Regular", Menlo, monospace`;
       size -= 2;
     } while (ctx.measureText(text).width > w - 44 && size > 24);
     // Unlit segment ghosts make it read as a real LED panel
@@ -342,20 +342,20 @@ export function drawInstructionPanel(fonts: Fonts) {
     ctx.fillStyle = "#f1ead3";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.fillStyle = "#6c9362";
+    ctx.fillStyle = "#0e4749";
     ctx.fillRect(0, 0, w, 120);
-    ctx.fillStyle = "#f6f5e3";
-    ctx.font = `700 44px ${fonts.body}`;
+    ctx.fillStyle = "#fffffe";
+    ctx.font = `600 44px ${fonts.body}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     spaced(ctx, "FRESHLY DESIGNED", 56, 62, 8);
 
-    ctx.fillStyle = "#4c4641";
+    ctx.fillStyle = "#2c2c2c";
     ctx.textBaseline = "alphabetic";
-    ctx.font = `700 120px ${fonts.display}`;
+    ctx.font = `600 120px ${fonts.display}`;
     ctx.fillText("Pick one.", 56, 290);
 
-    ctx.fillStyle = "#6b6059";
+    ctx.fillStyle = "#565656";
     ctx.font = `600 44px ${fonts.body}`;
     ["1  Choose a carton", "2  Press BUY", "3  Collect it below"].forEach((line, i) =>
       ctx.fillText(line, 60, 400 + i * 74),
@@ -365,7 +365,7 @@ export function drawInstructionPanel(fonts: Fonts) {
     roundRect(ctx, 56, 620, 300, 64, 12);
     ctx.fill();
     ctx.fillStyle = "#ffffff";
-    ctx.font = `800 34px ${fonts.heading}`;
+    ctx.font = `600 34px ${fonts.heading}`;
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
     spaced(ctx, "ICE COLD", 206, 653, 5);
@@ -379,9 +379,9 @@ export function drawTakeOutLabel(fonts: Fonts) {
   return canvasTexture(w, h, (ctx) => {
     ctx.fillStyle = "#2b2724";
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#f6f5e3";
+    ctx.fillStyle = "#fffffe";
     ctx.textBaseline = "middle";
-    ctx.font = `700 36px ${fonts.body}`;
+    ctx.font = `600 36px ${fonts.body}`;
     ctx.textAlign = "center";
     spaced(ctx, "TAKE OUT  ·  PUSH", w / 2, h / 2 + 2, 8);
   }, 2);

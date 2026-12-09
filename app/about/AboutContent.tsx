@@ -1,135 +1,141 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import BackButton from "@/components/BackButton/BackButton";
-import PageHero from "@/components/PageHero/PageHero";
+import SiteHeader from "@/components/SiteHeader/SiteHeader";
+import PageHeader from "@/components/PageHeader/PageHeader";
 import Footer from "@/components/Footer/Footer";
+import Button from "@/components/ui/Button";
+import { Container, Section } from "@/components/ui/Container";
 import { tools, categories } from "@/lib/tools";
 import { recommendations } from "@/lib/recommendations";
-import { vendingRows } from "@/lib/vendingItems";
+import { site } from "@/lib/site";
 import styles from "./page.module.css";
 
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" as const },
-  transition: { duration: 0.6, ease: [0, 0, 0.2, 1] as [number, number, number, number], delay },
-});
+const domains = ["Enterprise B2B SaaS", "Program management", "Onboarding", "Sourcing solutions", "Data-heavy tools", "E-commerce"];
 
-const carton = vendingRows.flat().find((i) => i.id === "about")!;
+// From the resume — keep in sync with public/resume.pdf
+const highlights = [
+  "Designed complex, business-critical features that scale across multiple products, removing the need for third-party tools.",
+  "Pioneered AI-augmented design workflows and coached the team on AI tools.",
+  "Lead an enterprise design system, with accessibility (WCAG) built in.",
+  "Mentored a direct report and represented UX at an internal global tech conference in London.",
+];
 
 export default function AboutContent() {
   return (
     <>
-      <BackButton />
+      <SiteHeader />
       <main id="main-content">
-        <PageHero
-          pill="About Me"
-          title="Hi, I’m Khrystyna."
-          sub="Senior product designer and a humble traveler from Ukraine."
-          color={carton.color}
-          ink="#2f2a26"
-        />
+        <PageHeader title="Hi, I’m Khrystyna." intro="Senior product designer and a humble traveler from Ukraine." />
 
-        {/* ── Story ─────────────────────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="story-heading">
-          <div className={`${styles.container} ${styles.story}`}>
-            <motion.div className={styles.photo} {...inView()}>
+        <Section labelledBy="bio-heading">
+          <Container className={styles.bio}>
+            <div className={styles.photo}>
               <Image
                 src="/images/about-photo.jpg"
                 alt="Khrystyna looking out over a lake toward misty mountains"
                 fill
-                sizes="(max-width: 768px) 100vw, 560px"
+                sizes="(max-width: 900px) 100vw, 560px"
                 className={styles.photoImg}
                 priority
               />
-            </motion.div>
-
-            <motion.div className={styles.storyText} {...inView(0.1)}>
-              <h2 id="story-heading" className={styles.label}>
-                My story
+            </div>
+            <div className={styles.bioText}>
+              <h2 id="bio-heading" className="sr-only">
+                About me
               </h2>
               <p>
-                For the last 4 years at TransPerfect, I have been trusted with ownership of both
-                legacy and new MVP types of products, various UX initiatives for complex scalable
-                features, adaptation of AI-augmented design workflows across the team, and building
-                and managing design system.
+                Senior product designer with five years of experience in complex, data-heavy SaaS. At TransPerfect I
+                lead design across multiple enterprise platforms, from discovery to delivery, and pioneered our team’s
+                AI-augmented design workflow.
               </p>
               <p>
-                Outside of work you&apos;ll find me escaping into the world of video gaming and
-                building intricate book nooks.
+                I studied translation in Kyiv, and I still do it every day: turning complex systems into language people
+                understand. Outside of work you’ll find me escaping into the world of video gaming and building intricate
+                book nooks.
               </p>
-              <a href="/resume.pdf" download className={styles.resumeBtn}>
-                Download Resume
-              </a>
-            </motion.div>
-          </div>
-        </section>
+              <div className={styles.actions}>
+                <Button href={site.resume.href} download={site.resume.filename}>
+                  Download resume
+                </Button>
+                <Button href="/contact" variant="secondary">
+                  Get in touch
+                </Button>
+              </div>
+            </div>
+          </Container>
+        </Section>
 
-        {/* ── Toolkit ───────────────────────────────────────────────────────── */}
-        <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="toolkit-heading">
-          <div className={styles.container}>
-            <motion.div {...inView()}>
-              <p className={styles.label}>Toolkit</p>
-              <h2 id="toolkit-heading" className={styles.heading}>
-                Tools &amp; stack
-              </h2>
-            </motion.div>
+        <Section tinted labelledBy="highlights-heading">
+          <Container>
+            <h2 id="highlights-heading" className={styles.h2}>
+              Highlights
+            </h2>
+            <ul className={styles.highlights}>
+              {highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
 
+        <Section labelledBy="toolkit-heading">
+          <Container>
+            <h2 id="toolkit-heading" className={styles.h2}>
+              Toolkit
+            </h2>
             <div className={styles.toolGroups}>
-              {categories.map((category, i) => {
+              {categories.map((category) => {
                 const list = tools.filter((t) => t.category === category);
                 if (!list.length) return null;
                 return (
-                  <motion.div key={category} className={styles.toolGroup} {...inView(i * 0.08)}>
-                    <p className={styles.groupLabel}>{category}</p>
+                  <div key={category}>
+                    <h3 className={styles.groupLabel}>{category}</h3>
                     <ul className={styles.pills}>
                       {list.map((tool) => (
                         <li key={tool.id} className={styles.pill}>
-                          <span
-                            className={`${styles.icon} ${tool.iconStyle === "stroke" ? styles.stroke : styles.fill}`}
-                            aria-hidden="true"
-                          >
-                            <tool.Icon size={18} />
-                          </span>
+                          {tool.Icon && (
+                            <span className={styles.icon} aria-hidden="true">
+                              <tool.Icon size={18} />
+                            </span>
+                          )}
                           {tool.name}
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
-          </div>
-        </section>
+            <div className={styles.domains}>
+              <h3 className={styles.groupLabel}>Domains</h3>
+              <ul className={styles.pills}>
+                {domains.map((d) => (
+                  <li key={d} className={styles.pill}>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </Section>
 
-        {/* ── Kind words ────────────────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="words-heading">
-          <div className={styles.container}>
-            <motion.div {...inView()}>
-              <p className={styles.label}>Kind words</p>
-              <h2 id="words-heading" className={styles.heading}>
-                What people say about working with me
-              </h2>
-            </motion.div>
-
+        <Section tinted id="references" labelledBy="references-heading">
+          <Container>
+            <h2 id="references-heading" className={styles.h2}>
+              References
+            </h2>
             <div className={styles.quotes}>
-              {recommendations.map((rec, i) => (
-                <motion.figure key={rec.id} className={styles.quoteCard} {...inView(i * 0.12)}>
-                  <span className={styles.quoteMark} aria-hidden="true">
-                    &ldquo;
-                  </span>
-                  <blockquote className={styles.quote}>{rec.quote}</blockquote>
-                  <figcaption className={styles.attribution}>
+              {recommendations.map((rec) => (
+                <figure key={rec.id} className={styles.quote}>
+                  <blockquote>“{rec.quote}”</blockquote>
+                  <figcaption>
                     <span className={styles.name}>{rec.name}</span>
                     <span className={styles.role}>{rec.title}</span>
                   </figcaption>
-                </motion.figure>
+                </figure>
               ))}
             </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
       </main>
       <Footer />
     </>

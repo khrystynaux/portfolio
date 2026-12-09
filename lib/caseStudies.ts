@@ -1,47 +1,51 @@
 export interface CaseStudy {
   id: string;
   title: string;
-  cardTitle: string;
-  category: string;
+  /** One line on the Work page: what the project achieved */
   teaser: string;
+  /** Domain · platform tags, shown on the Work page and the case study header */
+  tags: string[];
+  year: string;
   slug: string;
-  status: "published" | "in-progress";
+  /** Carton colour on the vending machine */
   bgColor: string;
-  thumbnail?: string;
+  /** Card cover: a UI screenshot from the case study (or its illustration) */
+  thumbnail: string;
+  /** "contain" for illustrations so they aren't cropped */
+  thumbnailFit?: "cover" | "contain";
 }
 
+/** Most relevant and recent first */
 export const caseStudies: CaseStudy[] = [
   {
     id: "ai-workflow",
     title: "Creating More UX Space with AI",
-    cardTitle: "Creating More UX Space with AI",
-    category: "AI · Process Design",
-    teaser: "How I turned scattered AI experiments into a reusable design methodology my whole workflow now runs on.",
+    teaser: "Turned scattered AI experiments into a five-phase design workflow I now use on every project.",
+    tags: ["AI", "Process design"],
+    year: "2025 – 2026",
     slug: "/work/ai-workflow",
-    status: "published",
-    bgColor: "#1a1929",
-    thumbnail: "/images/ai-workflow-thumb.png",
+    bgColor: "#0e4749",
+    thumbnail: "/images/ai-workflow-cover.png",
+    thumbnailFit: "contain",
   },
   {
     id: "ai-search",
     title: "Complex Search Made Easy",
-    cardTitle: "Complex Search Made Easy",
-    category: "AI · Search UX",
-    teaser: "Simplifying complex query building with an AI-powered search experience.",
+    teaser: "Redesigned an enterprise query builder so anyone can search complex data — manually or in plain language with AI.",
+    tags: ["Enterprise SaaS", "AI", "Web"],
+    year: "2024",
     slug: "/work/ai-search",
-    status: "published",
-    bgColor: "#d1ccc3",
-    thumbnail: "/images/ai-search-thumb.png",
+    bgColor: "#f8fcf7",
+    thumbnail: "/images/ai-search/visibility.png",
   },
   {
     id: "safeeats",
     title: "SafeEats",
-    cardTitle: "Awareness Where It Matters Most",
-    category: "Consumer · User Research",
-    teaser: "Responsive food recall platform built based on user research and iterative testing.",
+    teaser: "Designed a responsive food recall platform from user research and iterative testing.",
+    tags: ["Consumer", "Responsive web", "User research"],
+    year: "2024",
     slug: "/work/safeeats",
-    status: "published",
-    bgColor: "#8c9e87",
-    thumbnail: "/images/safeeats-thumb.png",
+    bgColor: "#2c2c2c",
+    thumbnail: "/images/safeeats/desktop-mockup.png",
   },
 ];

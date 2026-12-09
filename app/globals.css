@@ -1,21 +1,54 @@
 /* ─── Design Tokens ─────────────────────────────────────────────────────── */
+/*
+ * One source of truth for the whole site. Pages and components use these tokens only —
+ * no raw hex values, font families or weights. Preview everything at /styleguide.
+ *
+ * Palette: White, Surface #f8fcf7, Graphite, Charcoal, Dark Teal. No per-project colours.
+ */
 :root {
-  /* Colors */
-  --color-bg: #f6f5e3;
-  --color-surface: #ebcda2;
-  --color-text: #4c4641;
-  --color-text-muted: #6b6059;
-  --color-accent: #6c9362;
-  --color-accent-label: #4f6b47;
-  --color-accent-hover: #5a7d51;
-  --color-border: rgba(76, 70, 65, 0.12);
+  /* Colour — neutrals */
+  --color-bg: #fffffe;             /* White — page background */
+  --color-surface: #f8fcf7;        /* Surface — cards, tinted section bands */
+  --color-border: #d0dacf;         /* dividers, card outlines (decorative, not text) */
+  --color-text: #2c2c2c;           /* Graphite — 14.0:1 on bg, 13.5:1 on surface */
+  --color-text-secondary: #565656; /* Charcoal — 7.3:1 on bg, 7.1:1 on surface */
 
-  /* Typography */
-  --font-display: var(--font-arvo), Georgia, serif;
-  --font-heading: var(--font-nunito), system-ui, sans-serif;
-  --font-body: var(--font-libre-franklin), system-ui, sans-serif;
+  /* Colour — accent (links, buttons, focus) */
+  --color-accent: #0e4749;         /* Dark Teal — 10.4:1 on bg; white text on it 10.4:1 */
+  --color-accent-hover: #0a3436;
+  --color-on-accent: #fffffe;
 
-  /* Type scale */
+  /* Typography — one family, two weights */
+  --font-sans: var(--font-family-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  /* Semantic type scale (size / line-height). Desktop sizes; headings shrink fluidly on mobile. */
+  --type-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3rem);      /* 36 → 48 */
+  --type-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);     /* 26 → 32 */
+  --type-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);   /* 20 → 24 */
+  --type-body-lg: 1.125rem;                             /* 18 — case study reading text */
+  --type-body: 1rem;                                    /* 16 */
+  --type-caption: 0.875rem;                             /* 14 — minimum size on the site */
+  --leading-h1: 1.2;
+  --leading-h2: 1.25;
+  --leading-h3: 1.3;
+  --leading-body: 1.6;
+  --leading-caption: 1.5;
+
+  /* Layout */
+  --content-width: 640px;          /* reading column */
+  --section-pad: clamp(4rem, 2.5rem + 5vw, 6rem); /* 64 → 96 */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+
+  /* Legacy aliases — older page styles still reference these; remove as pages are rebuilt */
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --color-text-muted: var(--color-text-secondary);
+  --color-accent-label: var(--color-accent);
+
+  /* Type scale (legacy steps — prefer the semantic --type-* tokens) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -53,9 +86,9 @@
   --radius-lg: 20px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(76, 70, 65, 0.08);
-  --shadow-md: 0 4px 16px rgba(76, 70, 65, 0.12);
-  --shadow-lg: 0 12px 40px rgba(76, 70, 65, 0.16);
+  --shadow-sm: 0 1px 3px rgba(44, 44, 44, 0.08);
+  --shadow-md: 0 4px 16px rgba(44, 44, 44, 0.12);
+  --shadow-lg: 0 12px 40px rgba(44, 44, 44, 0.16);
 }
 
 /* ─── Animation Easing ──────────────────────────────────────────────────── */
@@ -103,16 +136,27 @@ svg {
   max-width: 100%;
 }
 
-h1 {
-  font-family: var(--font-display);
-  line-height: 1.15;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
   color: var(--color-text);
 }
+h1 { line-height: var(--leading-h1); }
+h2 { line-height: var(--leading-h2); }
+h3, h4, h5, h6 { line-height: var(--leading-h3); }
 
-h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  line-height: 1.15;
-  color: var(--color-text);
+/* Text links inside running copy: accent colour, underline always (not colour alone) */
+.prose a,
+.text-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.prose a:hover,
+.text-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration-thickness: 2px;
 }
 
 h1 em, h2 em, h3 em, h4 em, h5 em, h6 em {
@@ -153,4 +197,42 @@ h1 em, h2 em, h3 em, h4 em, h5 em, h6 em {
 ::selection {
   background: var(--color-surface);
   color: var(--color-text);
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────────────── */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Desktop + phone screenshot side by side, phone kept to a natural width */
+.responsivePair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+@media (max-width: 600px) {
+  .responsivePair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .responsivePair > :last-child {
+    max-width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

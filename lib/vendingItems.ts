@@ -52,7 +52,7 @@ export const vendingRows: VendingItem[][] = [
       // Tools & stack and recommendations live on the About page too
       brand: "Khrystyna",
       short: "ABOUT ME",
-      color: "#ebcda2",
+      color: "#f8fcf7",
       action: { type: "navigate", href: "/about" },
     },
     {
@@ -61,7 +61,7 @@ export const vendingRows: VendingItem[][] = [
       tagline: "Download my resume",
       brand: "Download",
       short: "RESUME",
-      color: "#f6f5e3",
+      color: "#0e4749",
       action: { type: "download", href: "/resume.pdf", filename: "Khrystyna-Arnoldy-Resume.pdf" },
     },
     {
@@ -70,7 +70,7 @@ export const vendingRows: VendingItem[][] = [
       tagline: "Built for fun",
       brand: "Side Projects",
       short: "SIDE PROJECTS",
-      color: "#e8a87c",
+      color: "#565656",
       action: { type: "navigate", href: "/fun" },
     },
   ],
