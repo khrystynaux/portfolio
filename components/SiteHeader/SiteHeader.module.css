@@ -79,6 +79,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Phones never see the chooser, so the homepage has nothing to go back to */
+@media (max-width: 768px) and (pointer: coarse) {
+  .backToChooser {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .backLabel {
     display: none;

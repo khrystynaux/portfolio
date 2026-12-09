@@ -29,7 +29,12 @@ export default function SiteHeader() {
     <header className={styles.bar}>
       <div className={styles.inner}>
         <div className={styles.left}>
-          <Link href={backHref} prefetch={backHref !== MACHINE_HREF} className={styles.back} aria-label={backLabel}>
+          <Link
+            href={backHref}
+            prefetch={backHref !== MACHINE_HREF}
+            className={`${styles.back} ${onHome ? styles.backToChooser : ""}`}
+            aria-label={backLabel}
+          >
             <span aria-hidden="true">←</span>
             <span className={styles.backLabel}>Go Back</span>
           </Link>
