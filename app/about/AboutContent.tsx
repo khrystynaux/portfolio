@@ -56,7 +56,7 @@ export default function AboutContent() {
                 <Button href={site.resume.href} download={site.resume.filename}>
                   Download resume
                 </Button>
-                <Button href="/contact" variant="secondary">
+                <Button href="#contact" variant="secondary">
                   Get in touch
                 </Button>
               </div>
